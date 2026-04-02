@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finance Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+
+<header class="bg-white shadow p-4 flex justify-between items-center">
+  <h1 class="text-xl font-bold">Finance Dashboard</h1>
+
+  <select id="role" class="border p-2 rounded">
+    <option value="viewer">Viewer</option>
+    <option value="admin">Admin</option>
+  </select>
+</header>
+
+<div class="p-6 space-y-6">
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-white p-4 rounded shadow text-center">
+      <h3 class="text-gray-500">Balance</h3>
+      <p id="balance" class="text-xl font-bold">₹0</p>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow text-center">
+      <h3 class="text-gray-500">Income</h3>
+      <p id="income" class="text-green-500 text-xl font-bold">₹0</p>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow text-center">
+      <h3 class="text-gray-500">Expense</h3>
+      <p id="expense" class="text-red-500 text-xl font-bold">₹0</p>
+    </div>
+  </div>
+
+  
+  <button id="addBtn" class="bg-blue-500 text-white px-4 py-2 rounded hidden">
+    Add Transaction
+  </button>
+
+  <
+  <div id="formContainer" class="hidden bg-white p-4 rounded shadow mt-4">
+    <input id="date" type="date" class="border p-2 m-1">
+    <input id="amount" type="number" placeholder="Amount" class="border p-2 m-1">
+
+    <select id="categoryInput" class="border p-2 m-1">
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Salary</option>
+      <option>Shopping</option>
+    </select>
+
+    <select id="typeInput" class="border p-2 m-1">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+
+    <button id="saveBtn" class="bg-green-500 text-white px-4 py-2 m-1 rounded">
+      Save
+    </button>
+  </div>
+
+ 
+  <div class="flex flex-col md:flex-row gap-4">
+    <input id="searchInput" type="text" placeholder="Search..." class="border p-2 rounded w-full md:w-1/3"/>
+
+    <select id="typeFilter" class="border p-2 rounded">
+      <option value="all">All</option>
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+
+    <select id="categoryFilter" class="border p-2 rounded">
+      <option value="all">All Categories</option>
+      <option value="food">Food</option>
+      <option value="travel">Travel</option>
+      <option value="salary">Salary</option>
+      <option value="shopping">Shopping</option>
+    </select>
+  </div>
+
+
+<div class="bg-white p-4 rounded shadow">
+  <h2 class="font-semibold mb-4">Spending Chart</h2>
+  <div class="chart-container">
+    <canvas id="myChart"></canvas>
+  </div>
+</div>
+
+
+<div class="bg-white p-4 rounded shadow">
+  <h2 class="font-semibold mb-4">Trend Chart</h2>
+  <div class="chart-container">
+    <canvas id="lineChart"></canvas>
+  </div>
+</div>
+
+
+  <div class="bg-white p-4 rounded shadow">
+    <h2 class="font-semibold mb-2">Insights</h2>
+    <p id="insight" class="text-gray-600">💡 No data yet</p>
+  </div>
+
+  
+  <div class="bg-white p-4 rounded shadow">
+    <h2 class="font-semibold mb-4">Transactions</h2>
+
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b">
+          <th class="p-2">Date</th>
+          <th class="p-2">Category</th>
+          <th class="p-2">Type</th>
+          <th class="p-2">Amount</th>
+          <th class="p-2">Action</th> <!-- ✅ FIX -->
+        </tr>
+      </thead>
+
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
